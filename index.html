@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slot TVDE para trabalhar na Uber e na Bolt | Patamar Lda</title>
+  <meta name="description" content="Slot TVDE da Patamar Lda: trabalhe na Uber e na Bolt com o seu carro. Valor semanal entre 75€ e 85€, com seguro incluído. Fale connosco no WhatsApp.">
+  <meta name="theme-color" content="#111b21">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-dark: #111b21;
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --paper: #f3f3ef;
+      --line: #d8d8d1;
+      --line-dark: #303a40;
+      --ink: #141414;
+      --muted: #5a5a54;
+      --muted-dark: #b9c1c3;
+      --accent: #f2b705;
+      --accent-hover: #dfa600;
+      --display: "Barlow Condensed", sans-serif;
+      --text: "Source Sans 3", sans-serif;
+      --space: clamp(1.25rem, 3vw, 2rem);
+      --section-space: clamp(4.5rem, 8vw, 7.5rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 1.125rem;
+      line-height: 1.65;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    p,
+    h1,
+    h2,
+    h3,
+    dl,
+    dd,
+    ol {
+      margin: 0;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, 77.5rem);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--white);
+      color: var(--brand-dark);
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-150%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .demo-bar {
+      background: var(--black);
+      color: #e7e7e2;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+    }
+
+    .demo-bar .container {
+      padding-block: 0.5rem;
+    }
+
+    .site-header {
+      background: var(--brand-dark);
+      color: var(--white);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .header-inner {
+      min-height: 4.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-block: 0.75rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: auto;
+      height: 3.5rem;
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      margin-top: 0.2rem;
+      color: var(--muted-dark);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.8rem 1.35rem;
+      border: 2px solid transparent;
+      font-family: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--brand-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      background: #ca9700;
+    }
+
+    .btn-header {
+      min-height: 3rem;
+      padding-inline: 1.15rem;
+      white-space: nowrap;
+    }
+
+    .site-header :focus-visible,
+    .hero :focus-visible,
+    .contact :focus-visible,
+    .site-footer :focus-visible,
+    .mobile-cta:focus-visible {
+      outline-color: var(--white);
+    }
+
+    .hero {
+      background: var(--brand-dark);
+      color: var(--white);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(17rem, 5fr);
+      grid-template-areas:
+        "copy price"
+        "cta price";
+      grid-template-rows: auto auto;
+      column-gap: clamp(2.5rem, 6vw, 6rem);
+      row-gap: clamp(1.5rem, 2.5vw, 2rem);
+      align-items: start;
+      padding-block: clamp(3rem, 6vw, 5.75rem);
+      animation: hero-in 420ms ease-out both;
+    }
+
+    @keyframes hero-in {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-copy {
+      grid-area: copy;
+      max-width: 46rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 13ch;
+      font-size: clamp(3.25rem, 5.4vw, 5.5rem);
+      line-height: 0.93;
+    }
+
+    .hero-lead {
+      max-width: 57ch;
+      margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+      color: #e4e6e5;
+      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    .hero-cta {
+      grid-area: cta;
+      justify-self: start;
+      padding-inline: 1.6rem;
+    }
+
+    .price-block {
+      grid-area: price;
+      padding-left: clamp(1.5rem, 4vw, 3.5rem);
+      border-left: 1px solid #465158;
+      align-self: center;
+    }
+
+    .price-value {
+      color: var(--accent);
+      font-family: var(--display);
+      font-size: clamp(4rem, 7.5vw, 7.25rem);
+      font-weight: 600;
+      line-height: 0.82;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .price-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line-dark);
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+
+    .price-meta span:first-child {
+      font-weight: 700;
+    }
+
+    .price-meta span:last-child {
+      color: var(--muted-dark);
+    }
+
+    .section {
+      padding-block: var(--section-space);
+      border-top: 1px solid var(--line);
+    }
+
+    .section-alt {
+      background: var(--paper);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(13rem, 0.72fr) minmax(0, 1.65fr);
+      gap: clamp(3rem, 8vw, 7.5rem);
+      align-items: start;
+    }
+
+    .section-head {
+      max-width: 25rem;
+    }
+
+    h2 {
+      font-size: clamp(2.5rem, 4.2vw, 3.85rem);
+    }
+
+    .section-intro {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    .text-link {
+      display: inline;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    .text-link:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 4.25rem minmax(0, 1fr);
+      gap: clamp(1rem, 3vw, 2rem);
+      padding-block: clamp(1.4rem, 3vw, 1.9rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-number {
+      color: #8b8b84;
+      font-family: var(--display);
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .step-body h3 {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .step-body p {
+      max-width: 58ch;
+      margin-top: 0.55rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .ledger {
+      border-top: 1px solid var(--line);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.4fr);
+      gap: 2rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .ledger dt {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .ledger dd {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .ledger-price {
+      font-family: var(--display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .to-confirm {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .after-ledger {
+      max-width: 60ch;
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .requirements .btn {
+      margin-top: 2rem;
+    }
+
+    .faq {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 3.5rem;
+      padding-block: 1.15rem;
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-toggle {
+      position: relative;
+      width: 1rem;
+      height: 1rem;
+      flex: 0 0 1rem;
+    }
+
+    .faq-toggle::before,
+    .faq-toggle::after {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      content: "";
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    .faq-toggle::after {
+      transform: rotate(90deg);
+    }
+
+    .faq details[open] .faq-toggle::after {
+      transform: rotate(90deg) scaleX(0);
+      opacity: 0;
+    }
+
+    .faq-answer {
+      max-width: 63ch;
+      padding: 0 2.5rem 1.4rem 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .faq-answer a {
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    .contact {
+      background: var(--brand-dark);
+      color: var(--white);
+      padding-block: clamp(4.5rem, 8vw, 7.5rem);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+      gap: clamp(2.5rem, 7vw, 7rem);
+      align-items: end;
+    }
+
+    .contact h2 {
+      font-size: clamp(3rem, 5.5vw, 5.25rem);
+    }
+
+    .contact-copy {
+      max-width: 33rem;
+    }
+
+    .contact-copy p {
+      color: #e4e6e5;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .contact-copy .btn {
+      width: 100%;
+      margin-top: 1.75rem;
+      padding-inline: 1.5rem;
+    }
+
+    .contact-note {
+      margin-top: 0.9rem;
+      color: var(--muted-dark) !important;
+      font-size: 0.88rem !important;
+      line-height: 1.5 !important;
+    }
+
+    .site-footer {
+      background: var(--brand-dark);
+      color: var(--muted-dark);
+      border-top: 1px solid var(--line-dark);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding-block: 1.35rem;
+    }
+
+    .footer-brand {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .mobile-cta {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      h1 {
+        max-width: 15ch;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "copy"
+          "price"
+          "cta";
+        gap: 1.75rem;
+      }
+
+      .price-block {
+        max-width: 34rem;
+        padding-left: 0;
+        padding-top: 1.6rem;
+        border-left: 0;
+        border-top: 1px solid var(--line-dark);
+      }
+
+      .price-value {
+        font-size: clamp(4rem, 10.5vw, 6.75rem);
+      }
+
+      .price-meta {
+        flex-direction: row;
+        gap: 2.5rem;
+      }
+
+      .section-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.25rem;
+      }
+
+      .section-head {
+        max-width: 38rem;
+      }
+
+
+
+      .contact-copy {
+        max-width: 38rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        font-size: 1.0625rem;
+      }
+
+      .container {
+        width: min(100% - 2rem, 77.5rem);
+      }
+
+      .header-inner {
+        min-height: 4.25rem;
+        gap: 0.75rem;
+      }
+
+      .brand {
+        gap: 0.55rem;
+      }
+
+      .brand-logo {
+        height: 2.75rem;
+      }
+
+      .brand-name {
+        font-size: 1.17rem;
+      }
+
+      .brand-sub {
+        font-size: 0.7rem;
+      }
+
+      .btn-header {
+        min-height: 3rem;
+        padding-inline: 0.9rem;
+        font-size: 0.9rem;
+      }
+
+      h1 {
+        max-width: 14ch;
+        font-size: clamp(2.55rem, 10.4vw, 4rem);
+      }
+
+      .hero-grid {
+        grid-template-areas:
+          "copy"
+          "price";
+        padding-block: 2.25rem 2rem;
+        gap: 1.5rem;
+      }
+
+      .hero-lead {
+        margin-top: 1rem;
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .hero-cta {
+        display: none;
+      }
+
+      .price-block {
+        padding-top: 1.15rem;
+      }
+
+      .price-value {
+        font-size: clamp(3.55rem, 17vw, 5.25rem);
+      }
+
+      .price-meta {
+        margin-top: 0.9rem;
+        padding-top: 0.7rem;
+        gap: 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .section {
+        padding-block: 3.75rem;
+      }
+
+      h2 {
+        font-size: clamp(2.25rem, 10vw, 3rem);
+      }
+
+      .section-grid {
+        gap: 1.75rem;
+      }
+
+      .steps li {
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+        gap: 0.75rem;
+        padding-block: 1.25rem;
+      }
+
+      .step-number {
+        font-size: 1.25rem;
+      }
+
+      .step-body h3 {
+        font-size: 1.5rem;
+      }
+
+      .ledger-row {
+        grid-template-columns: minmax(7rem, 0.75fr) minmax(0, 1.25fr);
+        gap: 1rem;
+        padding-block: 1rem;
+      }
+
+      .ledger dt,
+      .ledger dd {
+        font-size: 0.98rem;
+      }
+
+      .ledger-price {
+        font-size: 1.4rem;
+      }
+
+      .faq summary {
+        min-height: 3.5rem;
+        padding-block: 1rem;
+        font-size: 1rem;
+      }
+
+      .faq-answer {
+        padding-right: 1rem;
+      }
+
+      .contact {
+        padding-block: 3.75rem;
+      }
+
+      .contact h2 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+      }
+
+      .contact-copy .btn {
+        min-height: 3.25rem;
+      }
+
+      .site-footer {
+        padding-bottom: calc(5.6rem + env(safe-area-inset-bottom));
+      }
+
+      .mobile-cta {
+        position: fixed;
+        z-index: 30;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        margin: 0;
+        padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+        background: var(--brand-dark);
+        border-top: 1px solid var(--line-dark);
+        color: var(--brand-dark);
+        font-family: var(--text);
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .mobile-cta span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.65rem 1.25rem;
+        background: var(--accent);
+        font-size: 1rem;
+        line-height: 1.2;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-name {
+        font-size: 1.05rem;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .btn-header {
+        padding-inline: 0.7rem;
+        font-size: 0.82rem;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+
+      .price-meta {
+        gap: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Demo bar: delete this whole block before the site goes live. -->
+  <div class="demo-bar" role="note">
+    <div class="container">Exemplo de demonstração. Conteúdo a confirmar com a Patamar Lda.</div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Patamar Lda, Slot TVDE">
+        <img class="brand-logo" src="logo.png" width="299" height="227" alt="Logótipo da Patamar Lda">
+        <span class="brand-text">
+          <span class="brand-name">Patamar Lda</span>
+          <span class="brand-sub">Slot TVDE</span>
+        </span>
+      </a>
+      <a class="btn btn-primary btn-header" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Trabalhe na Uber e na Bolt com o seu carro.</h1>
+          <p class="hero-lead">Para quem já conduz e para quem quer começar, o Slot TVDE permite trabalhar através da Patamar Lda, com o seu carro e seguro incluído.</p>
+        </div>
+        <div class="price-block" aria-label="75 euros a 85 euros por semana, com seguro incluído">
+          <p class="price-value">75€ a 85€</p>
+          <p class="price-meta">
+            <span>por semana</span>
+            <span>Seguro incluído</span>
+          </p>
+        </div>
+        <a class="btn btn-primary hero-cta" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Pedir um slot no WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="como-funciona-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <h2 id="como-funciona-title">Como funciona</h2>
+          <p class="section-intro">O processo começa no WhatsApp e é confirmado caso a caso, antes de avançar.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">01</span>
+            <div class="step-body">
+              <h3>Fale connosco</h3>
+              <p>Diga-nos que procura um slot, se já tem carro e se já trabalha como motorista. <a class="text-link" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Envie mensagem no WhatsApp</a>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">02</span>
+            <div class="step-body">
+              <h3>Confirme as condições</h3>
+              <p>Vemos o seu caso, esclarecemos o valor semanal e o seguro incluído e dizemos o que falta tratar.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">03</span>
+            <div class="step-body">
+              <h3>Comece a trabalhar</h3>
+              <p>Com as condições acordadas, fica com o slot ativo para trabalhar na Uber e na Bolt através da Patamar Lda.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="valor" aria-labelledby="valor-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <h2 id="valor-title">O que paga e o que está incluído</h2>
+          <p class="section-intro">O valor e as condições base do Slot TVDE.</p>
+        </div>
+        <div>
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Valor semanal</dt>
+              <dd class="ledger-price">75€ a 85€</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Seguro</dt>
+              <dd>Incluído no valor semanal</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Pagamento</dt>
+              <dd>Semanal</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Plataformas</dt>
+              <dd>Uber e Bolt</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Restantes condições</dt>
+              <dd class="to-confirm">A confirmar com a Patamar Lda.</dd>
+            </div>
+            <!-- A CONFIRMAR COM O CLIENTE -->
+          </dl>
+          <p class="after-ledger">Fale connosco para confirmar as condições aplicáveis ao seu caso. <a class="text-link" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Pedir esclarecimentos no WhatsApp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section requirements" id="requisitos" aria-labelledby="requisitos-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <h2 id="requisitos-title">Requisitos para aderir</h2>
+          <p class="section-intro">Antes de avançar, confirme com a Patamar Lda o que é necessário no seu caso.</p>
+        </div>
+        <div>
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Documentos de condução</dt>
+              <dd class="to-confirm">A confirmar com a Patamar Lda.</dd>
+            </div>
+            <!-- A CONFIRMAR COM O CLIENTE -->
+            <div class="ledger-row">
+              <dt>Documentos do veículo</dt>
+              <dd class="to-confirm">A confirmar com a Patamar Lda.</dd>
+            </div>
+            <!-- A CONFIRMAR COM O CLIENTE -->
+            <div class="ledger-row">
+              <dt>Experiência e outros requisitos</dt>
+              <dd class="to-confirm">A confirmar com a Patamar Lda.</dd>
+            </div>
+            <!-- A CONFIRMAR COM O CLIENTE -->
+          </dl>
+          <a class="btn btn-primary" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Confirmar requisitos no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container section-grid">
+        <div class="section-head">
+          <h2 id="faq-title">Perguntas frequentes</h2>
+          <p class="section-intro">Se a sua dúvida não estiver aqui, fale connosco no WhatsApp.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>
+              <span>Preciso de ter carro próprio?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>A confirmar com a Patamar Lda. Fale connosco no WhatsApp para saber se o seu caso se aplica.</p>
+            </div>
+            <!-- A CONFIRMAR COM O CLIENTE -->
+          </details>
+          <details>
+            <summary>
+              <span>Quanto custa por semana?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>O valor semanal do Slot TVDE situa-se entre 75€ e 85€, com seguro incluído. Confirme connosco o valor aplicável ao seu caso.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>O seguro está incluído?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Sim. O seguro está incluído no valor semanal.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>Que outras condições estão incluídas?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>A confirmar com a Patamar Lda. O seguro está incluído; as restantes condições são confirmadas antes de avançar.</p>
+            </div>
+            <!-- A CONFIRMAR COM O CLIENTE -->
+          </details>
+          <details>
+            <summary>
+              <span>Como peço um slot?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Envie mensagem no WhatsApp. A Patamar Lda confirma consigo as condições e os próximos passos. <a data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="container contact-grid">
+        <h2 id="contacto-title">Quer um slot?<br>Fale connosco.</h2>
+        <div class="contact-copy">
+          <p>Envie uma mensagem a dizer que procura um slot. Confirmamos consigo as condições, o valor semanal e os próximos passos.</p>
+          <a class="btn btn-primary" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer">Pedir um slot no WhatsApp</a>
+          <p class="contact-note">A mensagem é enviada diretamente para a Patamar Lda.</p>
+        </div>
+      </div>
+    </section>
+    <!-- A CONFIRMAR COM O CLIENTE -->
+    <!-- Email, address and opening hours are intentionally not published until confirmed. -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="ano-atual">2026</span> <span class="footer-brand">Patamar Lda</span></p>
+      <p>Slot TVDE</p>
+    </div>
+  </footer>
+
+  <a class="mobile-cta" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener noreferrer"><span>Pedir um slot no WhatsApp</span></a>
+
+  <!-- The WhatsApp number is centralised in WA_NUMERO. -->
+  <script>
+    const WA_NUMERO = "351911114618";
+    const WA_MENSAGEM = "Olá! Quero saber mais sobre o Slot TVDE.";
+
+    const waUrl = "https://wa.me/" + WA_NUMERO.replace(/\D/g, "") + "?text=" + encodeURIComponent(WA_MENSAGEM);
+
+    document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+      link.href = waUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+
+    document.getElementById("ano-atual").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
